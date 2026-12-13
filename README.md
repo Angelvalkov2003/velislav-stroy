@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Velislav Stroy
 
-## Getting Started
+Официален уебсайт на Velislav Stroy — разчистване, къртене и демонтаж, извозване на отпадъци и основни ремонти в София и София-област.
 
-First, run the development server:
+Изграден с [Next.js](https://nextjs.org) (App Router), React, TypeScript и Tailwind CSS.
+
+## Страници
+
+| Път | Съдържание |
+| --- | --- |
+| `/` | Начална страница |
+| `/uslugi/razchistvane` | Разчистване |
+| `/uslugi/kartene-i-demontazh` | Къртене и демонтаж |
+| `/uslugi/izvozvane` | Извозване на отпадъци |
+| `/uslugi/osnovni-remonti` | Основни ремонти |
+| `/galeriya` | Галерия с всички снимки и lightbox |
+| `/kontakti` | Контакти |
+
+`/sitemap.xml` и `/robots.txt` се генерират автоматично.
+
+## Разработка
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Конфигурация
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Всички данни за фирмата (телефон, Viber, Facebook, район, текстове за SEO) са на едно място: `src/lib/site-config.ts`.
+Услугите са в `src/lib/services.ts`, а снимките в галерията — в `src/lib/gallery.ts` (файловете са в `src/assets/gallery`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Публичният адрес на сайта се използва за canonical линкове, Open Graph, sitemap и структурирани данни:
 
-## Learn More
+| Променлива | Описание |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Пълен адрес на сайта, напр. `https://www.velislavstroy.bg`. |
 
-To learn more about Next.js, take a look at the following resources:
+Ако променливата липсва, във Vercel автоматично се използва `VERCEL_PROJECT_PRODUCTION_URL`, а локално — `http://localhost:3000`. Вижте `.env.example`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Анализи
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Кликовете върху телефон, Viber, Facebook и галерията се изпращат към `window.dataLayer` и като събитие `vs:track` на `window` (`src/lib/analytics.ts`). Не е включен външен скрипт — при нужда може да се добави Google Tag Manager или друга услуга, която чете `dataLayer`.
 
-## Deploy on Vercel
+## Публикуване във Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. В [Vercel](https://vercel.com/new) изберете **Add New → Project** и импортирайте GitHub хранилището `velislav-stroy`.
+2. Framework Preset: **Next.js** (засича се автоматично). Командите по подразбиране не се променят.
+3. При наличие на собствен домейн го добавете от **Settings → Domains** и задайте `NEXT_PUBLIC_SITE_URL` в **Settings → Environment Variables** (Production), след което направете нов deploy.
+4. Всяко следващо `git push` към `main` публикува нова версия автоматично.
