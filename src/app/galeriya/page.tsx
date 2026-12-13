@@ -7,9 +7,9 @@ import { galleryImages } from "@/lib/gallery";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Галерия – снимки от ремонти и обекти в София",
+  title: "Галерия – ремонт София, бани и бойлери",
   description:
-    "Снимки от реални обекти на Velislav Stroy: ремонти на бани, декоративни мазилки, окачени тавани, ВиК и електроинсталации в София и София-област.",
+    "Снимки от обекти на Velislav Stroy (Велислав Строй): ремонт София, бани, слагане на бойлери, мазилки, тавани, ВиК и електроинсталации.",
   path: "/galeriya",
 });
 

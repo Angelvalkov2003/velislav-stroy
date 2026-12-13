@@ -20,6 +20,7 @@ export function buildMetadata({ title, description, path, absoluteTitle }: PageM
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    keywords: [...siteConfig.keywords],
     alternates: { canonical: path },
     openGraph: {
       type: "website",
@@ -47,7 +48,7 @@ export function businessJsonLd() {
     "@type": "GeneralContractor",
     "@id": businessId,
     name: siteConfig.name,
-    alternateName: siteConfig.legalName,
+    alternateName: [siteConfig.legalName, "Велислав строй", "Velislav Stroy ремонт София"],
     description: siteConfig.description,
     url: siteConfig.url,
     telephone: siteConfig.phone.e164,
@@ -56,6 +57,26 @@ export function businessJsonLd() {
     sameAs: [siteConfig.facebook],
     areaServed: siteConfig.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
     knowsLanguage: "bg",
+    knowsAbout: [
+      "ремонт София",
+      "слагане на бойлери",
+      "ремонт на баня",
+      "къртене",
+      "разчистване",
+      "извозване на строителни отпадъци",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Услуги на Velislav Stroy",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Разчистване" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Къртене и демонтаж" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Извозване на отпадъци" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Основни и цялостни ремонти" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ремонт на баня" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Слагане и монтаж на бойлери" } },
+      ],
+    },
   };
 }
 

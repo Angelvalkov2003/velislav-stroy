@@ -11,9 +11,9 @@ import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
-  title: "Контакти – телефон и Viber за оферта",
+  title: "Контакти Velislav Stroy – ремонт София и бойлери",
   description:
-    "Свържете се с Velislav Stroy на 0889 024 163 или във Viber за оферта за разчистване, къртене, извозване и ремонти в София и София-област.",
+    "Обадете се на Велислав Строй (Velislav Stroy) на 0889 024 163 за ремонт София, слагане на бойлери, къртене и разчистване. Viber на същия номер.",
   path: "/kontakti",
 });
 

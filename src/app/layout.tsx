@@ -20,13 +20,17 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} – разчистване, къртене и ремонти в София`,
+    default: `${siteConfig.name} – ремонт София, бойлери, къртене и разчистване`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  keywords: [...siteConfig.keywords],
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },
+  verification: siteConfig.googleSiteVerification
+    ? { google: siteConfig.googleSiteVerification }
+    : undefined,
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
