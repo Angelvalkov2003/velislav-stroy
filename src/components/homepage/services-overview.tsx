@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getImage } from "@/lib/gallery";
 import { getService, type Service } from "@/lib/services";
@@ -78,41 +79,45 @@ export function ServicesOverview() {
             title="Четири вида дейности. Един изпълнител."
             className="lg:col-span-7"
           />
-          <p className="max-w-md text-lg leading-relaxed text-ink-soft lg:col-span-5 lg:justify-self-end">
-            Можете да ни повикате само за една от услугите или да ни поверите целия обект – от освобождаването на
-            помещението до последния довършителен детайл.
-          </p>
+          <Reveal from="up" delay={160} className="max-w-md lg:col-span-5 lg:justify-self-end">
+            <p className="text-lg leading-relaxed text-ink-soft">
+              Можете да ни повикате само за една от услугите или да ни поверите целия обект – от освобождаването на
+              помещението до последния довършителен детайл.
+            </p>
+          </Reveal>
         </div>
 
         <div className="mt-16 grid gap-10 border-t border-line pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-12 lg:pt-16">
-          <Photo
-            id={razchistvane.heroImage!}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[28rem]"
-          />
-          <div className="lg:col-span-5 lg:self-center">
+          <Reveal from="scale" className="lg:col-span-7">
+            <Photo
+              id={razchistvane.heroImage!}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="aspect-[4/3] lg:aspect-auto lg:min-h-[28rem]"
+            />
+          </Reveal>
+          <Reveal from="right" delay={140} className="lg:col-span-5 lg:self-center">
             <ServiceText service={razchistvane} />
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-20 grid gap-10 border-t border-line pt-12 lg:mt-24 lg:grid-cols-12 lg:gap-12 lg:pt-16">
-          <div className="lg:col-span-5 lg:self-center">
+          <Reveal from="left" className="lg:col-span-5 lg:self-center">
             <ServiceText service={kartene} />
-          </div>
+          </Reveal>
           <div className="grid grid-cols-5 gap-3 lg:col-span-7">
-            <Photo id={kartene.heroImage!} sizes="(min-width: 1024px) 34vw, 60vw" className="col-span-3 aspect-[3/4]" />
-            <Photo
-              id={kartene.images[0]}
-              sizes="(min-width: 1024px) 22vw, 40vw"
-              className="col-span-2 aspect-[3/4] self-end lg:mb-[-2rem]"
-            />
+            <Reveal from="scale" delay={80} className="col-span-3">
+              <Photo id={kartene.heroImage!} sizes="(min-width: 1024px) 34vw, 60vw" className="aspect-[3/4]" />
+            </Reveal>
+            <Reveal from="up" delay={200} className="col-span-2 self-end lg:mb-[-2rem]">
+              <Photo id={kartene.images[0]} sizes="(min-width: 1024px) 22vw, 40vw" className="aspect-[3/4]" />
+            </Reveal>
           </div>
         </div>
       </div>
 
       <div className="wrap mt-20 lg:mt-28">
-        <div className="relative grid gap-10 overflow-hidden bg-ink px-6 py-12 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:py-16">
-          <div className="lg:col-span-6">
+        <Reveal from="up" className="relative grid gap-10 overflow-hidden bg-ink px-6 py-12 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-14 lg:py-16">
+          <Reveal from="left" delay={120} className="lg:col-span-6">
             <p
               aria-hidden="true"
               className="display text-[2.4rem] text-transparent select-none [-webkit-text-stroke:1px_rgb(255_255_255/0.28)] xs:text-5xl lg:text-[4.25rem] xl:text-[5rem]"
@@ -123,29 +128,35 @@ export function ServicesOverview() {
               <br />
               <span className="text-brand [-webkit-text-stroke:0]">Извозваме.</span>
             </p>
-          </div>
-          <div className="lg:col-span-6 lg:pt-2">
+          </Reveal>
+          <Reveal from="right" delay={220} className="lg:col-span-6 lg:pt-2">
             <ServiceText service={izvozvane} tone="dark" />
-          </div>
-        </div>
+          </Reveal>
+        </Reveal>
       </div>
 
       <div className="wrap mt-20 lg:mt-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <Photo id="okachen-tavan-led-luni" sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[4/3]" />
+            <Reveal from="scale">
+              <Photo id="okachen-tavan-led-luni" sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[4/3]" />
+            </Reveal>
             <div className="mt-3 grid grid-cols-2 gap-3">
-              <Photo id="remont-banya-sivi-plochki" sizes="(min-width: 1024px) 27vw, 50vw" className="aspect-[4/3]" />
-              <Photo id="el-tablo-okabelyavane" sizes="(min-width: 1024px) 27vw, 50vw" className="aspect-[4/3]" />
+              <Reveal from="up" delay={100}>
+                <Photo id="remont-banya-sivi-plochki" sizes="(min-width: 1024px) 27vw, 50vw" className="aspect-[4/3]" />
+              </Reveal>
+              <Reveal from="up" delay={200}>
+                <Photo id="el-tablo-okabelyavane" sizes="(min-width: 1024px) 27vw, 50vw" className="aspect-[4/3]" />
+              </Reveal>
             </div>
           </div>
-          <div className="lg:col-span-5 lg:pt-10">
+          <Reveal from="right" delay={140} className="lg:col-span-5 lg:pt-10">
             <ServiceText service={remonti} />
             <p className="mt-10 border-l-2 border-brand pl-5 text-sm leading-relaxed text-muted">
               Не предлагаме сглобяване на мебели. Фокусът ни е разчистването, къртенето, извозването и ремонтните
               дейности.
             </p>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

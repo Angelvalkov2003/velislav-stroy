@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { FaqList } from "@/components/ui/faq-list";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Faq } from "@/lib/services";
 
@@ -42,17 +43,19 @@ export function HomeFaq() {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <SectionHeading id="faq-title" eyebrow="Въпроси" title="Често задавани въпроси" />
-          <p className="mt-6 leading-relaxed text-ink-soft">
-            Повече подробности ще намерите на страниците на{" "}
-            <Link href="/#uslugi" className="font-semibold text-ink underline decoration-brand underline-offset-4">
-              отделните услуги
-            </Link>
-            .
-          </p>
+          <Reveal from="up" delay={180}>
+            <p className="mt-6 leading-relaxed text-ink-soft">
+              Повече подробности ще намерите на страниците на{" "}
+              <Link href="/#uslugi" className="font-semibold text-ink underline decoration-brand underline-offset-4">
+                отделните услуги
+              </Link>
+              .
+            </p>
+          </Reveal>
         </div>
-        <div className="lg:col-span-8">
+        <Reveal from="up" delay={120} className="lg:col-span-8">
           <FaqList faqs={homeFaqs} />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

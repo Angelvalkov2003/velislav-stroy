@@ -1,5 +1,7 @@
 import { Layers, MapPin, PhoneCall, Users } from "lucide-react";
 
+import { Reveal } from "@/components/ui/reveal";
+
 const items = [
   { icon: Users, title: "Една бригада за целия процес", text: "Без отделни изпълнители за всеки етап." },
   { icon: Layers, title: "От разчистване до завършен ремонт", text: "Поемаме обекта от началото до края." },
@@ -20,11 +22,13 @@ export function TrustStrip() {
               i === 0 ? "lg:pl-0" : ""
             } border-line`}
           >
-            <Icon className="mt-0.5 size-6 shrink-0 text-brand-deep" strokeWidth={1.75} aria-hidden="true" />
-            <div>
-              <p className="font-bold tracking-tight text-ink">{title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-            </div>
+            <Reveal from="up" delay={i * 90} duration={780} className="flex gap-4">
+              <Icon className="mt-0.5 size-6 shrink-0 text-brand-deep" strokeWidth={1.75} aria-hidden="true" />
+              <div>
+                <p className="font-bold tracking-tight text-ink">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+              </div>
+            </Reveal>
           </li>
         ))}
       </ul>

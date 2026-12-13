@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/contact/cta-band";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { FaqList } from "@/components/ui/faq-list";
+import { Reveal } from "@/components/ui/reveal";
 import { getImage } from "@/lib/gallery";
 import { faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { getService, type Service, type ServiceSlug } from "@/lib/services";
@@ -55,14 +56,28 @@ function PhotoHero({ service }: { service: Service }) {
       </div>
       <div className="wrap grid gap-10 pt-10 pb-14 lg:grid-cols-12 lg:gap-14 lg:pt-12 lg:pb-20">
         <div className="flex flex-col justify-center lg:col-span-6">
-          <p className="tabular text-sm font-bold text-brand-deep">Услуга {service.index}</p>
-          <h1 id="service-title" className="display mt-3 text-[2.2rem] text-ink xs:text-[2.6rem] sm:text-5xl xl:text-[4rem]">
-            {service.h1}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">{service.lead}</p>
-          <HeroActions service={service} />
+          <Reveal from="down" immediate delay={80}>
+            <p className="tabular text-sm font-bold text-brand-deep">Услуга {service.index}</p>
+          </Reveal>
+          <Reveal from="left" immediate delay={40} duration={960}>
+            <h1 id="service-title" className="display mt-3 text-[2.2rem] text-ink xs:text-[2.6rem] sm:text-5xl xl:text-[4rem]">
+              {service.h1}
+            </h1>
+          </Reveal>
+          <Reveal from="up" immediate delay={360}>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">{service.lead}</p>
+          </Reveal>
+          <Reveal from="up" immediate delay={520}>
+            <HeroActions service={service} />
+          </Reveal>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden bg-paper sm:aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:min-h-[32rem]">
+        <Reveal
+          from="scale"
+          immediate
+          delay={180}
+          duration={1100}
+          className="relative aspect-[4/3] overflow-hidden bg-paper sm:aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:min-h-[32rem]"
+        >
           <Image
             src={hero.src}
             alt={hero.alt}
@@ -73,7 +88,7 @@ function PhotoHero({ service }: { service: Service }) {
             fetchPriority="high"
             className="object-cover"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -85,14 +100,22 @@ function TypeHero({ service }: { service: Service }) {
       <div className="wrap grid gap-12 pt-8 pb-16 sm:pt-10 lg:grid-cols-12 lg:pb-24">
         <div className="lg:col-span-7">
           <Breadcrumbs items={crumbs(service)} tone="dark" />
-          <p className="tabular mt-12 text-sm font-bold text-brand lg:mt-20">Услуга {service.index}</p>
-          <h1 id="service-title" className="display mt-3 text-[2.2rem] text-white xs:text-[2.6rem] sm:text-5xl xl:text-[4rem]">
-            {service.h1}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">{service.lead}</p>
-          <HeroActions service={service} tone="dark" />
+          <Reveal from="down" immediate delay={100}>
+            <p className="tabular mt-12 text-sm font-bold text-brand lg:mt-20">Услуга {service.index}</p>
+          </Reveal>
+          <Reveal from="left" immediate delay={40} duration={960}>
+            <h1 id="service-title" className="display mt-3 text-[2.2rem] text-white xs:text-[2.6rem] sm:text-5xl xl:text-[4rem]">
+              {service.h1}
+            </h1>
+          </Reveal>
+          <Reveal from="up" immediate delay={360}>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">{service.lead}</p>
+          </Reveal>
+          <Reveal from="up" immediate delay={520}>
+            <HeroActions service={service} tone="dark" />
+          </Reveal>
         </div>
-        <div className="hidden lg:col-span-5 lg:flex lg:items-end lg:justify-end">
+        <Reveal from="right" immediate delay={280} className="hidden lg:col-span-5 lg:flex lg:items-end lg:justify-end">
           <p
             aria-hidden="true"
             className="display text-right text-[5.5rem] text-transparent select-none [-webkit-text-stroke:1px_rgb(255_255_255/0.28)] xl:text-[6.5rem]"
@@ -103,7 +126,7 @@ function TypeHero({ service }: { service: Service }) {
             <br />
             <span className="text-brand [-webkit-text-stroke:0]">Извозваме.</span>
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

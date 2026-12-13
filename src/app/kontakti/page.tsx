@@ -4,6 +4,7 @@ import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { FacebookIcon, ViberIcon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/reveal";
 import { getImage } from "@/lib/gallery";
 import { buildMetadata } from "@/lib/seo";
 import { services } from "@/lib/services";
@@ -30,14 +31,20 @@ export default function ContactPage() {
           />
           <div className="mt-10 grid gap-14 lg:mt-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <p className="eyebrow">Контакти</p>
-              <h1 id="contact-title" className="display mt-5 text-[2.4rem] text-ink xs:text-5xl sm:text-6xl lg:text-[4.25rem]">
-                Обадете се за оферта
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-                Най-бързият начин да обсъдим обекта е по телефона. Можете да ни пишете и във Viber – изпратете снимки на
-                помещението и кратко описание на дейностите.
-              </p>
+              <Reveal from="down" immediate>
+                <p className="eyebrow">Контакти</p>
+              </Reveal>
+              <Reveal from="left" immediate delay={80} duration={960}>
+                <h1 id="contact-title" className="display mt-5 text-[2.4rem] text-ink xs:text-5xl sm:text-6xl lg:text-[4.25rem]">
+                  Обадете се за оферта
+                </h1>
+              </Reveal>
+              <Reveal from="up" immediate delay={240}>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+                  Най-бързият начин да обсъдим обекта е по телефона. Можете да ни пишете и във Viber – изпратете снимки на
+                  помещението и кратко описание на дейностите.
+                </p>
+              </Reveal>
 
               <div className="mt-12 divide-y divide-line border-y border-line">
                 <a

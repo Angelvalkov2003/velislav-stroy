@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useState } from "react";
 
+import { Reveal } from "@/components/ui/reveal";
 import { trackEvent } from "@/lib/analytics";
 import type { GalleryImage } from "@/lib/gallery";
 
@@ -27,12 +28,12 @@ export function FeaturedGallery({ images }: { images: GalleryImage[] }) {
   return (
     <>
       <ul className="grid auto-rows-[9rem] grid-cols-2 gap-2 xs:auto-rows-[11rem] sm:auto-rows-[14rem] sm:gap-3 lg:auto-rows-[15rem] lg:grid-cols-12">
-        {tiles.map((tile) => {
+        {tiles.map((tile, i) => {
           const index = images.findIndex((img) => img.id === tile.id);
           const img = images[index];
           if (!img) return null;
           return (
-            <li key={tile.id} className={tile.className}>
+            <Reveal key={tile.id} as="li" from="scale" delay={i * 70} className={tile.className}>
               <button
                 type="button"
                 onClick={() => {
@@ -52,7 +53,7 @@ export function FeaturedGallery({ images }: { images: GalleryImage[] }) {
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
               </button>
-            </li>
+            </Reveal>
           );
         })}
       </ul>

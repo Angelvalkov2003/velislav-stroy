@@ -198,47 +198,65 @@ export function SiteHeader() {
         </div>
 
         <div
-          id="mobile-menu"
-          hidden={!menuOpen}
-          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-white sm:top-[4.75rem] lg:hidden"
-        >
-          <nav aria-label="Мобилна навигация" className="wrap flex min-h-full flex-col py-6">
-            <ul className="divide-y divide-line border-b border-line">
-              {mainNav
-                .filter((item) => item.label !== "Услуги")
-                .map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      className={`flex items-center py-4 text-2xl font-bold tracking-tight ${
-                        isActive(item.href) ? "text-brand-deep" : "text-ink"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
+          aria-hidden={!menuOpen}
+          className={`fixed inset-0 top-16 z-30 bg-ink/35 transition-opacity duration-300 sm:top-[4.75rem] lg:hidden ${
+            menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+          onClick={closeMenu}
+        />
 
-            <p className="eyebrow mt-8">Услуги</p>
-            <ul className="mt-3">
-              {services.map((s) => (
-                <li key={s.slug}>
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Мобилна навигация"
+          inert={!menuOpen ? true : undefined}
+          className={`fixed inset-y-0 right-0 z-40 flex w-[min(100%,22rem)] flex-col border-l border-line bg-white shadow-[-24px_0_48px_-28px_rgb(12_20_36/0.35)] transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:w-[24rem] lg:hidden ${
+            menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+          }`}
+        >
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5 sm:h-[4.75rem] sm:px-6">
+            <p className="text-sm font-bold tracking-[0.08em] text-ink uppercase">Меню</p>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="Затвори менюто"
+              className="flex size-11 items-center justify-center border border-line text-ink"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav aria-label="Мобилна навигация" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6 sm:px-6">
+            <ul className="divide-y divide-line border-b border-line">
+              {mainNav.map((item, i) => (
+                <li
+                  key={item.href}
+                  className={`transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
+                  }`}
+                  style={{ transitionDelay: menuOpen ? `${120 + i * 55}ms` : "0ms" }}
+                >
                   <Link
-                    href={s.path}
+                    href={item.href}
                     onClick={closeMenu}
-                    className="flex items-baseline gap-4 py-2.5 text-lg font-semibold text-ink"
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`flex items-center py-4 text-2xl font-bold tracking-tight ${
+                      isActive(item.href) ? "text-brand-deep" : "text-ink"
+                    }`}
                   >
-                    <span className="tabular w-6 text-xs font-bold text-brand-deep">{s.index}</span>
-                    {s.name}
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-auto pt-10">
+            <div
+              className={`mt-auto pt-10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                menuOpen ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
+              }`}
+              style={{ transitionDelay: menuOpen ? `${120 + mainNav.length * 55}ms` : "0ms" }}
+            >
               <p className="text-sm font-semibold text-muted">Обадете се за оферта</p>
               <a
                 href={siteConfig.phone.href}

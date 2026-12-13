@@ -16,6 +16,8 @@
   --breakpoint-xs: 26rem;
 
   --animate-fade-in: fade-in 220ms ease-out;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
   @keyframes fade-in {
     from {
@@ -68,6 +70,64 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transition-property: opacity, transform, filter;
+    transition-duration: var(--reveal-duration, 820ms);
+    transition-timing-function: var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal-left {
+    transform: translate3d(-2.75rem, 0, 0);
+  }
+
+  .reveal-right {
+    transform: translate3d(2.75rem, 0, 0);
+  }
+
+  .reveal-up {
+    transform: translate3d(0, 2.25rem, 0);
+  }
+
+  .reveal-down {
+    transform: translate3d(0, -1.85rem, 0);
+  }
+
+  .reveal-fade {
+    transform: none;
+  }
+
+  .reveal-scale {
+    transform: scale(1.06);
+    filter: saturate(0.92);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-up,
+    .reveal-down,
+    .reveal-fade,
+    .reveal-scale {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      will-change: auto;
     }
   }
 }

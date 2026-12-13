@@ -2,6 +2,7 @@ import { CtaBand } from "@/components/contact/cta-band";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Reveal } from "@/components/ui/reveal";
 import { galleryImages } from "@/lib/gallery";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
 
@@ -25,15 +26,21 @@ export default function GalleryPage() {
           />
           <div className="mt-10 grid gap-6 border-b border-line pb-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:pb-14">
             <div className="lg:col-span-7">
-              <p className="eyebrow">Галерия</p>
-              <h1 id="gallery-title" className="display mt-5 text-[2.4rem] text-ink xs:text-5xl sm:text-6xl lg:text-[4.25rem]">
-                Нашата работа
-              </h1>
+              <Reveal from="down" immediate>
+                <p className="eyebrow">Галерия</p>
+              </Reveal>
+              <Reveal from="left" immediate delay={80} duration={960}>
+                <h1 id="gallery-title" className="display mt-5 text-[2.4rem] text-ink xs:text-5xl sm:text-6xl lg:text-[4.25rem]">
+                  Нашата работа
+                </h1>
+              </Reveal>
             </div>
-            <p className="max-w-md text-lg leading-relaxed text-ink-soft lg:col-span-5 lg:justify-self-end">
-              {galleryImages.length} снимки от обекти – бани, стени, тавани, ВиК и електроинсталации. Докоснете снимка,
-              за да я разгледате на цял екран.
-            </p>
+            <Reveal from="up" immediate delay={220} className="max-w-md lg:col-span-5 lg:justify-self-end">
+              <p className="text-lg leading-relaxed text-ink-soft">
+                {galleryImages.length} снимки от обекти – бани, стени, тавани, ВиК и електроинсталации. Докоснете снимка,
+                за да я разгледате на цял екран.
+              </p>
+            </Reveal>
           </div>
           <div className="mt-10">
             <GalleryGrid images={galleryImages} />

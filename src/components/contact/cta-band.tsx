@@ -1,5 +1,7 @@
 import { siteConfig } from "@/lib/site-config";
 
+import { Reveal } from "@/components/ui/reveal";
+
 import { CallButton, ViberButton } from "./contact-links";
 
 type CtaBandProps = {
@@ -21,12 +23,16 @@ export function CtaBand({
       />
       <div className="wrap relative grid gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:items-end lg:py-28">
         <div className="lg:col-span-7">
-          <h2 id={`cta-${location}`} className="display text-[2rem] text-white xs:text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">
-            {title}
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{text}</p>
+          <Reveal from="left">
+            <h2 id={`cta-${location}`} className="display text-[2rem] text-white xs:text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">
+              {title}
+            </h2>
+          </Reveal>
+          <Reveal from="up" delay={140}>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{text}</p>
+          </Reveal>
         </div>
-        <div className="lg:col-span-5 lg:pl-8">
+        <Reveal from="right" delay={120} className="lg:col-span-5 lg:pl-8">
           <p className="text-sm font-semibold tracking-[0.12em] text-white/65 uppercase">Обадете се директно</p>
           <a
             href={siteConfig.phone.href}
@@ -40,7 +46,7 @@ export function CtaBand({
             <CallButton location={`cta-${location}`} label="Обади се за оферта" size="lg" tone="dark" />
             <ViberButton location={`cta-${location}`} size="lg" tone="dark" />
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
