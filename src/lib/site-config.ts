@@ -32,7 +32,10 @@ export const siteConfig = {
     "извозване на отпадъци София",
     "цялостен ремонт апартамент София",
   ],
-  googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION ?? process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  googleSiteVerification:
+    process.env.GOOGLE_SITE_VERIFICATION ??
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+    "M2Qwv770sBMEQJ6mdNg_88e2KtIS3Q_t-9laCopGZcQ",
   area: "София и София-област",
   areaServed: ["София", "София-област"],
   phone: {
