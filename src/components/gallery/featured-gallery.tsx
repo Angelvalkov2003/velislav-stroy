@@ -18,7 +18,7 @@ const tiles: Tile[] = [
   { id: "tavan-plafon-sinya-mazilka", className: "col-span-1 lg:col-span-5", sizes: "(min-width: 1024px) 42vw, 50vw" },
   { id: "dekorativna-mazilka-v-proces", className: "col-span-2 lg:col-span-3", sizes: "(min-width: 1024px) 25vw, 100vw" },
   { id: "tavan-led-osvetlenie-sin", className: "col-span-1 lg:col-span-5", sizes: "(min-width: 1024px) 42vw, 50vw" },
-  { id: "boyadisvane-chervena-staya", className: "col-span-1 lg:col-span-4", sizes: "(min-width: 1024px) 33vw, 50vw" },
+  { id: "remont-banya-dekorativni-plochki-dush", className: "col-span-1 lg:col-span-4", sizes: "(min-width: 1024px) 33vw, 50vw" },
 ];
 
 export function FeaturedGallery({ images }: { images: GalleryImage[] }) {

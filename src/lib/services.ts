@@ -292,6 +292,10 @@ export const services: Service[] = [
     heroImage: "remont-banya-dekorativni-plochki",
     images: [
       "okachen-tavan-led-luni",
+      "remont-banya-dekorativni-plochki-dush",
+      "remont-banya-zeleni-plochki",
+      "remont-banya-sivi-valni-plochki",
+      "remont-banya-bejovi-plochki-dush",
       "maistor-koridor",
       "el-tablo-okabelyavane",
       "remont-banya-sivi-plochki",

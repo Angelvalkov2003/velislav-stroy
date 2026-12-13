@@ -4,6 +4,15 @@ import banyaSiviPlochki from "@/assets/gallery/remont-banya-sivi-plochki.jpg";
 import banyaBoyler from "@/assets/gallery/remont-banya-boyler.jpg";
 import banyaToaletna from "@/assets/gallery/remont-banya-toaletna.jpg";
 import banyaDekorativni from "@/assets/gallery/remont-banya-dekorativni-plochki.jpg";
+import banyaSiviValni from "@/assets/gallery/remont-banya-sivi-valni-plochki.jpg";
+import banyaBoylerAtlantic from "@/assets/gallery/remont-banya-boyler-atlantic.jpg";
+import banyaToaletnaRibena from "@/assets/gallery/remont-banya-toaletna-ribena-kost.jpg";
+import banyaDekorativniDush from "@/assets/gallery/remont-banya-dekorativni-plochki-dush.jpg";
+import banyaZeleni from "@/assets/gallery/remont-banya-zeleni-plochki.jpg";
+import banyaZelenaToaletna from "@/assets/gallery/remont-banya-zelena-toaletna.jpg";
+import banyaBejoviMivka from "@/assets/gallery/remont-banya-bejovi-plochki-mivka.jpg";
+import banyaBejoviToaletna from "@/assets/gallery/remont-banya-bejovi-plochki-toaletna.jpg";
+import banyaBejoviDush from "@/assets/gallery/remont-banya-bejovi-plochki-dush.jpg";
 import tavanPlafon from "@/assets/gallery/tavan-plafon-sinya-mazilka.jpg";
 import tavanLedSin from "@/assets/gallery/tavan-led-osvetlenie-sin.jpg";
 import tavanLuni from "@/assets/gallery/okachen-tavan-led-luni.jpg";
@@ -52,6 +61,15 @@ export type GalleryImage = {
 export const galleryImages: GalleryImage[] = [
   { id: "remont-hol-led-tavan", src: holLedTavan, category: "tavani", alt: "Обновен хол с декоративна мазилка и окачен таван с LED осветление" },
   { id: "remont-banya-dekorativni-plochki", src: banyaDekorativni, category: "bani", alt: "Ремонтирана баня с декоративни плочки с орнаменти, черен душ комплект и вградени луни" },
+  { id: "remont-banya-dekorativni-plochki-dush", src: banyaDekorativniDush, category: "bani", alt: "Душ кабина с черен душ комплект и декоративни плочки с геометрични орнаменти" },
+  { id: "remont-banya-sivi-valni-plochki", src: banyaSiviValni, category: "bani", alt: "Баня със сиви вълнисти плочки, мивка с шкаф и душ система" },
+  { id: "remont-banya-toaletna-ribena-kost", src: banyaToaletnaRibena, category: "bani", alt: "Тясна тоалетна със структурни плочки рибена кост, окачена тоалетна и огледален шкаф" },
+  { id: "remont-banya-zeleni-plochki", src: banyaZeleni, category: "bani", alt: "Баня със зелени и бели плочки, душ система, мивка и огледален шкаф" },
+  { id: "remont-banya-zelena-toaletna", src: banyaZelenaToaletna, category: "bani", alt: "Баня със зелени плочки, тоалетна и бяла вана" },
+  { id: "remont-banya-bejovi-plochki-dush", src: banyaBejoviDush, category: "bani", alt: "Баня с бежови плочки, мивка с шкаф, огледален шкаф и душ система" },
+  { id: "remont-banya-bejovi-plochki-toaletna", src: banyaBejoviToaletna, category: "bani", alt: "Баня с бежови плочки, тоалетна, мивка с шкаф и прозорец" },
+  { id: "remont-banya-bejovi-plochki-mivka", src: banyaBejoviMivka, category: "bani", alt: "Баня с бежови плочки, мивка с шкаф и вградени смесители" },
+  { id: "remont-banya-boyler-atlantic", src: banyaBoylerAtlantic, category: "bani", alt: "Монтиран бойлер върху стена с плочки с мраморен ефект" },
   { id: "maistor-koridor", src: maistorKoridor, category: "steni", alt: "Майстор работи по стена в коридор, стъпил на работно скеле" },
   { id: "dekorativna-mazilka-tamna", src: mazilkaTamna, category: "steni", alt: "Стена с тъмна декоративна мазилка с ефект на камък" },
   { id: "remont-banya-sivi-plochki", src: banyaSiviPlochki, category: "bani", alt: "Баня със сиви плочки на ивици, мивка с шкаф и душ" },
